@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="俄语100词" />
+  <title>俄语100词 + 10场景</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --accent: #2952ff;
+      --shadow: 0 10px 30px rgba(15,23,42,.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif; }
+    body { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 16px 14px 90px; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: white; border-radius: 24px; padding: 20px 18px; box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.15; }
+    .hero p { margin: 0; line-height: 1.6; color: rgba(255,255,255,.88); }
+    .hero-actions {
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;
+    }
+    .hero-actions button, .hero-actions a, .scene-actions button, .mini-actions button {
+      border:0; border-radius:14px; padding:11px 14px; background:white; color:#111827; font-size:15px; cursor:pointer; text-decoration:none;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20; margin-top: 14px; background: rgba(245,247,251,.88); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: 18px; padding: 10px; display:grid; gap:10px;
+    }
+    .toolbar .row { display:flex; gap:10px; flex-wrap:wrap; }
+    input[type="search"] {
+      flex:1; min-width: 180px; border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:16px; background:white;
+    }
+    select {
+      border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:16px; background:white;
+    }
+    .stats { display:flex; gap:10px; flex-wrap:wrap; }
+    .pill { background:white; border:1px solid var(--line); border-radius:999px; padding:8px 12px; font-size:14px; }
+    h2.section-title { font-size:24px; margin: 26px 4px 14px; }
+    .grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px;
+    }
+    .card {
+      position:relative; background:var(--card); border-radius:var(--radius); padding:14px; box-shadow:var(--shadow); border:1px solid rgba(15,23,42,.04);
+    }
+    .num {
+      position:absolute; right:12px; top:12px; font-size:12px; color:var(--muted); background:#f3f4f6; border-radius:999px; padding:5px 8px;
+    }
+    .imgbox {
+      height:90px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:#eef2ff; font-size:46px; margin-bottom:12px;
+    }
+    .ru { font-size:24px; font-weight:800; color:var(--accent); line-height:1.15; }
+    .cn { margin-top:6px; font-size:15px; }
+    .py { margin-top:4px; color:var(--muted); font-size:14px; }
+    .mini-actions { display:flex; gap:8px; margin-top:10px; }
+    .mini-actions button { background:#f8fafc; border:1px solid var(--line); padding:8px 10px; font-size:13px; }
+    .scene-list { display:grid; gap:16px; }
+    .scene-card {
+      background:white; border-radius:22px; padding:16px; box-shadow:var(--shadow); border:1px solid rgba(15,23,42,.04);
+    }
+    .scene-top { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; }
+    .scene-top h3 { margin:0 0 6px; font-size:22px; }
+    .scene-top p { margin:0; color:var(--muted); line-height:1.6; }
+    .scene-emoji { font-size:40px; white-space:nowrap; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .chip {
+      background:#eef2ff; border:1px solid #dbe4ff; color:#1839c9; border-radius:999px; padding:8px 11px; font-size:14px;
+    }
+    .comic-strip {
+      margin-top:14px; border:1px solid var(--line); border-radius:18px; padding:14px; background:linear-gradient(180deg, #fffdf7, #fff);
+    }
+    .comic-art {
+      text-align:center; font-size:28px; background:#f9fafb; border-radius:14px; padding:12px; margin-bottom:12px;
+    }
+    .bubble {
+      background:#f8fbff; border:1px solid #d9e8ff; border-radius:16px; padding:10px 12px; margin-bottom:10px;
+    }
+    .ru-line { font-size:18px; font-weight:700; color:var(--accent); margin-bottom:4px; }
+    .cn-line { color:#374151; line-height:1.55; }
+    .scene-actions { margin-top:10px; }
+    .note {
+      background:#fff; border:1px dashed #cbd5e1; border-radius:16px; padding:14px; line-height:1.7; color:#334155;
+    }
+    .speakable { cursor:pointer; }
+    .footer-gap { height:20px; }
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 26px; }
+      .scene-top { flex-direction:column; }
+      .scene-emoji { font-size:34px; }
+      .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .ru { font-size:21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>俄语 100 词 + 10 个生活场景</h1>
+      <p>按你现在的节奏，我把内容做成了 i+1 结构：先是最常见、最具体的物品，再逐步进入房间、浴室、厨房、出门、街道、学校、手机、点单、身体、购物这些高频生活场景。所有蓝色俄语都能点读，整段对话也能连续播放。</p>
+      <div class="hero-actions">
+        <button onclick="window.scrollTo({top: document.getElementById('scenes').offsetTop - 10, behavior:'smooth'})">直接看场景</button>
+        <button onclick="playIntro()">播放前10词</button>
+        <button onclick="speakText('Привет! Начинаем учить русские слова.')">测试语音</button>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="row">
+        <input id="searchInput" type="search" placeholder="搜索：俄语 / 中文，比如 телефон 或 手机" oninput="filterCards()" />
+        <select id="sceneFilter" onchange="filterCards()">
+          <option value="all">全部场景</option>
+          <option value="1">1 房间</option>
+          <option value="2">2 浴室</option>
+          <option value="3">3 厨房</option>
+          <option value="4">4 出门前</option>
+          <option value="5">5 街上交通</option>
+          <option value="6">6 学校</option>
+          <option value="7">7 数字生活</option>
+          <option value="8">8 咖啡馆</option>
+          <option value="9">9 身体健康</option>
+          <option value="10">10 购物付款</option>
+        </select>
+      </div>
+      <div class="stats">
+        <div class="pill">总词数：100</div>
+        <div class="pill">总场景：10</div>
+        <div class="pill">适配：iPhone Safari</div>
+        <div class="pill">模式：点击俄语即朗读</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">100 个常见词</h2>
+    <div class="grid" id="cardsGrid">
+      
+    <article class="card" data-ru="комната" data-cn="房间" data-scene="1">
+      <div class="num">1</div>
+      <div class="imgbox">🛏️</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u043e\u043c\u043d\u0430\u0442\u0430")">комната</div>
+      <div class="cn">房间</div>
+      <div class="py">komnata</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u043e\u043c\u043d\u0430\u0442\u0430")'>朗读</button>
+        <button onclick='copyText("\u043a\u043e\u043c\u043d\u0430\u0442\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="кровать" data-cn="床" data-scene="1">
+      <div class="num">2</div>
+      <div class="imgbox">🛏️</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u0440\u043e\u0432\u0430\u0442\u044c")">кровать</div>
+      <div class="cn">床</div>
+      <div class="py">krovat</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u0440\u043e\u0432\u0430\u0442\u044c")'>朗读</button>
+        <button onclick='copyText("\u043a\u0440\u043e\u0432\u0430\u0442\u044c")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="подушка" data-cn="枕头" data-scene="1">
+      <div class="num">3</div>
+      <div class="imgbox">🛌</div>
+      <div class="ru speakable" onclick="speakText("\u043f\u043e\u0434\u0443\u0448\u043a\u0430")">подушка</div>
+      <div class="cn">枕头</div>
+      <div class="py">podushka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043f\u043e\u0434\u0443\u0448\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u043f\u043e\u0434\u0443\u0448\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="одеяло" data-cn="被子" data-scene="1">
+      <div class="num">4</div>
+      <div class="imgbox">🧣</div>
+      <div class="ru speakable" onclick="speakText("\u043e\u0434\u0435\u044f\u043b\u043e")">одеяло</div>
+      <div class="cn">被子</div>
+      <div class="py">odeyalo</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043e\u0434\u0435\u044f\u043b\u043e")'>朗读</button>
+        <button onclick='copyText("\u043e\u0434\u0435\u044f\u043b\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="лампа" data-cn="台灯" data-scene="1">
+      <div class="num">5</div>
+      <div class="imgbox">💡</div>
+      <div class="ru speakable" onclick="speakText("\u043b\u0430\u043c\u043f\u0430")">лампа</div>
+      <div class="cn">台灯</div>
+      <div class="py">lampa</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043b\u0430\u043c\u043f\u0430")'>朗读</button>
+        <button onclick='copyText("\u043b\u0430\u043c\u043f\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="стол" data-cn="桌子" data-scene="1">
+      <div class="num">6</div>
+      <div class="imgbox">🪵</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u0442\u043e\u043b")">стол</div>
+      <div class="cn">桌子</div>
+      <div class="py">stol</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u0442\u043e\u043b")'>朗读</button>
+        <button onclick='copyText("\u0441\u0442\u043e\u043b")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="стул" data-cn="椅子" data-scene="1">
+      <div class="num">7</div>
+      <div class="imgbox">🪑</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u0442\u0443\u043b")">стул</div>
+      <div class="cn">椅子</div>
+      <div class="py">stul</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u0442\u0443\u043b")'>朗读</button>
+        <button onclick='copyText("\u0441\u0442\u0443\u043b")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="окно" data-cn="窗户" data-scene="1">
+      <div class="num">8</div>
+      <div class="imgbox">🪟</div>
+      <div class="ru speakable" onclick="speakText("\u043e\u043a\u043d\u043e")">окно</div>
+      <div class="cn">窗户</div>
+      <div class="py">okno</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043e\u043a\u043d\u043e")'>朗读</button>
+        <button onclick='copyText("\u043e\u043a\u043d\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="дверь" data-cn="门" data-scene="1">
+      <div class="num">9</div>
+      <div class="imgbox">🚪</div>
+      <div class="ru speakable" onclick="speakText("\u0434\u0432\u0435\u0440\u044c")">дверь</div>
+      <div class="cn">门</div>
+      <div class="py">dver</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0434\u0432\u0435\u0440\u044c")'>朗读</button>
+        <button onclick='copyText("\u0434\u0432\u0435\u0440\u044c")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="часы" data-cn="时钟" data-scene="1">
+      <div class="num">10</div>
+      <div class="imgbox">⏰</div>
+      <div class="ru speakable" onclick="speakText("\u0447\u0430\u0441\u044b")">часы</div>
+      <div class="cn">时钟</div>
+      <div class="py">chasy</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0447\u0430\u0441\u044b")'>朗读</button>
+        <button onclick='copyText("\u0447\u0430\u0441\u044b")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="ванная" data-cn="浴室" data-scene="2">
+      <div class="num">11</div>
+      <div class="imgbox">🛁</div>
+      <div class="ru speakable" onclick="speakText("\u0432\u0430\u043d\u043d\u0430\u044f")">ванная</div>
+      <div class="cn">浴室</div>
+      <div class="py">vannaya</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0432\u0430\u043d\u043d\u0430\u044f")'>朗读</button>
+        <button onclick='copyText("\u0432\u0430\u043d\u043d\u0430\u044f")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="зеркало" data-cn="镜子" data-scene="2">
+      <div class="num">12</div>
+      <div class="imgbox">🪞</div>
+      <div class="ru speakable" onclick="speakText("\u0437\u0435\u0440\u043a\u0430\u043b\u043e")">зеркало</div>
+      <div class="cn">镜子</div>
+      <div class="py">zerkalo</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0437\u0435\u0440\u043a\u0430\u043b\u043e")'>朗读</button>
+        <button onclick='copyText("\u0437\u0435\u0440\u043a\u0430\u043b\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="зубная щётка" data-cn="牙刷" data-scene="2">
+      <div class="num">13</div>
+      <div class="imgbox">🪥</div>
+      <div class="ru speakable" onclick="speakText("\u0437\u0443\u0431\u043d\u0430\u044f \u0449\u0451\u0442\u043a\u0430")">зубная щётка</div>
+      <div class="cn">牙刷</div>
+      <div class="py">zubnaya shchyotka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0437\u0443\u0431\u043d\u0430\u044f \u0449\u0451\u0442\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0437\u0443\u0431\u043d\u0430\u044f \u0449\u0451\u0442\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="зубная паста" data-cn="牙膏" data-scene="2">
+      <div class="num">14</div>
+      <div class="imgbox">🧴</div>
+      <div class="ru speakable" onclick="speakText("\u0437\u0443\u0431\u043d\u0430\u044f \u043f\u0430\u0441\u0442\u0430")">зубная паста</div>
+      <div class="cn">牙膏</div>
+      <div class="py">zubnaya pasta</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0437\u0443\u0431\u043d\u0430\u044f \u043f\u0430\u0441\u0442\u0430")'>朗读</button>
+        <button onclick='copyText("\u0437\u0443\u0431\u043d\u0430\u044f \u043f\u0430\u0441\u0442\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="полотенце" data-cn="毛巾" data-scene="2">
+      <div class="num">15</div>
+      <div class="imgbox">🧻</div>
+      <div class="ru speakable" onclick="speakText("\u043f\u043e\u043b\u043e\u0442\u0435\u043d\u0446\u0435")">полотенце</div>
+      <div class="cn">毛巾</div>
+      <div class="py">polotentse</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043f\u043e\u043b\u043e\u0442\u0435\u043d\u0446\u0435")'>朗读</button>
+        <button onclick='copyText("\u043f\u043e\u043b\u043e\u0442\u0435\u043d\u0446\u0435")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="мыло" data-cn="肥皂" data-scene="2">
+      <div class="num">16</div>
+      <div class="imgbox">🧼</div>
+      <div class="ru speakable" onclick="speakText("\u043c\u044b\u043b\u043e")">мыло</div>
+      <div class="cn">肥皂</div>
+      <div class="py">mylo</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043c\u044b\u043b\u043e")'>朗读</button>
+        <button onclick='copyText("\u043c\u044b\u043b\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="душ" data-cn="淋浴" data-scene="2">
+      <div class="num">17</div>
+      <div class="imgbox">🚿</div>
+      <div class="ru speakable" onclick="speakText("\u0434\u0443\u0448")">душ</div>
+      <div class="cn">淋浴</div>
+      <div class="py">dush</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0434\u0443\u0448")'>朗读</button>
+        <button onclick='copyText("\u0434\u0443\u0448")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="шампунь" data-cn="洗发水" data-scene="2">
+      <div class="num">18</div>
+      <div class="imgbox">🧴</div>
+      <div class="ru speakable" onclick="speakText("\u0448\u0430\u043c\u043f\u0443\u043d\u044c")">шампунь</div>
+      <div class="cn">洗发水</div>
+      <div class="py">shampun</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0448\u0430\u043c\u043f\u0443\u043d\u044c")'>朗读</button>
+        <button onclick='copyText("\u0448\u0430\u043c\u043f\u0443\u043d\u044c")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="вода" data-cn="水" data-scene="2">
+      <div class="num">19</div>
+      <div class="imgbox">💧</div>
+      <div class="ru speakable" onclick="speakText("\u0432\u043e\u0434\u0430")">вода</div>
+      <div class="cn">水</div>
+      <div class="py">voda</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0432\u043e\u0434\u0430")'>朗读</button>
+        <button onclick='copyText("\u0432\u043e\u0434\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="раковина" data-cn="洗手池" data-scene="2">
+      <div class="num">20</div>
+      <div class="imgbox">🚰</div>
+      <div class="ru speakable" onclick="speakText("\u0440\u0430\u043a\u043e\u0432\u0438\u043d\u0430")">раковина</div>
+      <div class="cn">洗手池</div>
+      <div class="py">rakovina</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0440\u0430\u043a\u043e\u0432\u0438\u043d\u0430")'>朗读</button>
+        <button onclick='copyText("\u0440\u0430\u043a\u043e\u0432\u0438\u043d\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="кухня" data-cn="厨房" data-scene="3">
+      <div class="num">21</div>
+      <div class="imgbox">🍽️</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u0443\u0445\u043d\u044f")">кухня</div>
+      <div class="cn">厨房</div>
+      <div class="py">kukhnya</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u0443\u0445\u043d\u044f")'>朗读</button>
+        <button onclick='copyText("\u043a\u0443\u0445\u043d\u044f")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="холодильник" data-cn="冰箱" data-scene="3">
+      <div class="num">22</div>
+      <div class="imgbox">🧊</div>
+      <div class="ru speakable" onclick="speakText("\u0445\u043e\u043b\u043e\u0434\u0438\u043b\u044c\u043d\u0438\u043a")">холодильник</div>
+      <div class="cn">冰箱</div>
+      <div class="py">kholodilnik</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0445\u043e\u043b\u043e\u0434\u0438\u043b\u044c\u043d\u0438\u043a")'>朗读</button>
+        <button onclick='copyText("\u0445\u043e\u043b\u043e\u0434\u0438\u043b\u044c\u043d\u0438\u043a")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="чашка" data-cn="杯子" data-scene="3">
+      <div class="num">23</div>
+      <div class="imgbox">☕</div>
+      <div class="ru speakable" onclick="speakText("\u0447\u0430\u0448\u043a\u0430")">чашка</div>
+      <div class="cn">杯子</div>
+      <div class="py">chashka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0447\u0430\u0448\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0447\u0430\u0448\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="тарелка" data-cn="盘子" data-scene="3">
+      <div class="num">24</div>
+      <div class="imgbox">🍽️</div>
+      <div class="ru speakable" onclick="speakText("\u0442\u0430\u0440\u0435\u043b\u043a\u0430")">тарелка</div>
+      <div class="cn">盘子</div>
+      <div class="py">tareka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0442\u0430\u0440\u0435\u043b\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0442\u0430\u0440\u0435\u043b\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="ложка" data-cn="勺子" data-scene="3">
+      <div class="num">25</div>
+      <div class="imgbox">🥄</div>
+      <div class="ru speakable" onclick="speakText("\u043b\u043e\u0436\u043a\u0430")">ложка</div>
+      <div class="cn">勺子</div>
+      <div class="py">lozhka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043b\u043e\u0436\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u043b\u043e\u0436\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="вилка" data-cn="叉子" data-scene="3">
+      <div class="num">26</div>
+      <div class="imgbox">🍴</div>
+      <div class="ru speakable" onclick="speakText("\u0432\u0438\u043b\u043a\u0430")">вилка</div>
+      <div class="cn">叉子</div>
+      <div class="py">vilka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0432\u0438\u043b\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0432\u0438\u043b\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="нож" data-cn="刀" data-scene="3">
+      <div class="num">27</div>
+      <div class="imgbox">🔪</div>
+      <div class="ru speakable" onclick="speakText("\u043d\u043e\u0436")">нож</div>
+      <div class="cn">刀</div>
+      <div class="py">nozh</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043d\u043e\u0436")'>朗读</button>
+        <button onclick='copyText("\u043d\u043e\u0436")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="чай" data-cn="茶" data-scene="3">
+      <div class="num">28</div>
+      <div class="imgbox">🍵</div>
+      <div class="ru speakable" onclick="speakText("\u0447\u0430\u0439")">чай</div>
+      <div class="cn">茶</div>
+      <div class="py">chai</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0447\u0430\u0439")'>朗读</button>
+        <button onclick='copyText("\u0447\u0430\u0439")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="хлеб" data-cn="面包" data-scene="3">
+      <div class="num">29</div>
+      <div class="imgbox">🍞</div>
+      <div class="ru speakable" onclick="speakText("\u0445\u043b\u0435\u0431")">хлеб</div>
+      <div class="cn">面包</div>
+      <div class="py">khleb</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0445\u043b\u0435\u0431")'>朗读</button>
+        <button onclick='copyText("\u0445\u043b\u0435\u0431")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="яблоко" data-cn="苹果" data-scene="3">
+      <div class="num">30</div>
+      <div class="imgbox">🍎</div>
+      <div class="ru speakable" onclick="speakText("\u044f\u0431\u043b\u043e\u043a\u043e")">яблоко</div>
+      <div class="cn">苹果</div>
+      <div class="py">yabloko</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u044f\u0431\u043b\u043e\u043a\u043e")'>朗读</button>
+        <button onclick='copyText("\u044f\u0431\u043b\u043e\u043a\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="рубашка" data-cn="衬衫" data-scene="4">
+      <div class="num">31</div>
+      <div class="imgbox">👔</div>
+      <div class="ru speakable" onclick="speakText("\u0440\u0443\u0431\u0430\u0448\u043a\u0430")">рубашка</div>
+      <div class="cn">衬衫</div>
+      <div class="py">rubashka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0440\u0443\u0431\u0430\u0448\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0440\u0443\u0431\u0430\u0448\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="футболка" data-cn="t恤" data-scene="4">
+      <div class="num">32</div>
+      <div class="imgbox">👕</div>
+      <div class="ru speakable" onclick="speakText("\u0444\u0443\u0442\u0431\u043e\u043b\u043a\u0430")">футболка</div>
+      <div class="cn">T恤</div>
+      <div class="py">futbolka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0444\u0443\u0442\u0431\u043e\u043b\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0444\u0443\u0442\u0431\u043e\u043b\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="куртка" data-cn="夹克" data-scene="4">
+      <div class="num">33</div>
+      <div class="imgbox">🧥</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u0443\u0440\u0442\u043a\u0430")">куртка</div>
+      <div class="cn">夹克</div>
+      <div class="py">kurtka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u0443\u0440\u0442\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u043a\u0443\u0440\u0442\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="брюки" data-cn="裤子" data-scene="4">
+      <div class="num">34</div>
+      <div class="imgbox">👖</div>
+      <div class="ru speakable" onclick="speakText("\u0431\u0440\u044e\u043a\u0438")">брюки</div>
+      <div class="cn">裤子</div>
+      <div class="py">bryuki</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0431\u0440\u044e\u043a\u0438")'>朗读</button>
+        <button onclick='copyText("\u0431\u0440\u044e\u043a\u0438")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="носки" data-cn="袜子" data-scene="4">
+      <div class="num">35</div>
+      <div class="imgbox">🧦</div>
+      <div class="ru speakable" onclick="speakText("\u043d\u043e\u0441\u043a\u0438")">носки</div>
+      <div class="cn">袜子</div>
+      <div class="py">noski</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043d\u043e\u0441\u043a\u0438")'>朗读</button>
+        <button onclick='copyText("\u043d\u043e\u0441\u043a\u0438")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="обувь" data-cn="鞋" data-scene="4">
+      <div class="num">36</div>
+      <div class="imgbox">👟</div>
+      <div class="ru speakable" onclick="speakText("\u043e\u0431\u0443\u0432\u044c")">обувь</div>
+      <div class="cn">鞋</div>
+      <div class="py">obuv</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043e\u0431\u0443\u0432\u044c")'>朗读</button>
+        <button onclick='copyText("\u043e\u0431\u0443\u0432\u044c")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="шапка" data-cn="帽子" data-scene="4">
+      <div class="num">37</div>
+      <div class="imgbox">🧢</div>
+      <div class="ru speakable" onclick="speakText("\u0448\u0430\u043f\u043a\u0430")">шапка</div>
+      <div class="cn">帽子</div>
+      <div class="py">shapka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0448\u0430\u043f\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0448\u0430\u043f\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="сумка" data-cn="包" data-scene="4">
+      <div class="num">38</div>
+      <div class="imgbox">👜</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u0443\u043c\u043a\u0430")">сумка</div>
+      <div class="cn">包</div>
+      <div class="py">sumka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u0443\u043c\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0441\u0443\u043c\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="карман" data-cn="口袋" data-scene="4">
+      <div class="num">39</div>
+      <div class="imgbox">🫳</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u0430\u0440\u043c\u0430\u043d")">карман</div>
+      <div class="cn">口袋</div>
+      <div class="py">karman</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u0430\u0440\u043c\u0430\u043d")'>朗读</button>
+        <button onclick='copyText("\u043a\u0430\u0440\u043c\u0430\u043d")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="зонт" data-cn="雨伞" data-scene="4">
+      <div class="num">40</div>
+      <div class="imgbox">☂️</div>
+      <div class="ru speakable" onclick="speakText("\u0437\u043e\u043d\u0442")">зонт</div>
+      <div class="cn">雨伞</div>
+      <div class="py">zont</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0437\u043e\u043d\u0442")'>朗读</button>
+        <button onclick='copyText("\u0437\u043e\u043d\u0442")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="улица" data-cn="街道" data-scene="5">
+      <div class="num">41</div>
+      <div class="imgbox">🛣️</div>
+      <div class="ru speakable" onclick="speakText("\u0443\u043b\u0438\u0446\u0430")">улица</div>
+      <div class="cn">街道</div>
+      <div class="py">ulitsa</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0443\u043b\u0438\u0446\u0430")'>朗读</button>
+        <button onclick='copyText("\u0443\u043b\u0438\u0446\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="дом" data-cn="房子" data-scene="5">
+      <div class="num">42</div>
+      <div class="imgbox">🏠</div>
+      <div class="ru speakable" onclick="speakText("\u0434\u043e\u043c")">дом</div>
+      <div class="cn">房子</div>
+      <div class="py">dom</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0434\u043e\u043c")'>朗读</button>
+        <button onclick='copyText("\u0434\u043e\u043c")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="магазин" data-cn="商店" data-scene="5">
+      <div class="num">43</div>
+      <div class="imgbox">🏪</div>
+      <div class="ru speakable" onclick="speakText("\u043c\u0430\u0433\u0430\u0437\u0438\u043d")">магазин</div>
+      <div class="cn">商店</div>
+      <div class="py">magazin</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043c\u0430\u0433\u0430\u0437\u0438\u043d")'>朗读</button>
+        <button onclick='copyText("\u043c\u0430\u0433\u0430\u0437\u0438\u043d")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="остановка" data-cn="车站" data-scene="5">
+      <div class="num">44</div>
+      <div class="imgbox">🚏</div>
+      <div class="ru speakable" onclick="speakText("\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430")">остановка</div>
+      <div class="cn">车站</div>
+      <div class="py">ostanovka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="автобус" data-cn="公交车" data-scene="5">
+      <div class="num">45</div>
+      <div class="imgbox">🚌</div>
+      <div class="ru speakable" onclick="speakText("\u0430\u0432\u0442\u043e\u0431\u0443\u0441")">автобус</div>
+      <div class="cn">公交车</div>
+      <div class="py">avtobus</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0430\u0432\u0442\u043e\u0431\u0443\u0441")'>朗读</button>
+        <button onclick='copyText("\u0430\u0432\u0442\u043e\u0431\u0443\u0441")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="машина" data-cn="汽车" data-scene="5">
+      <div class="num">46</div>
+      <div class="imgbox">🚗</div>
+      <div class="ru speakable" onclick="speakText("\u043c\u0430\u0448\u0438\u043d\u0430")">машина</div>
+      <div class="cn">汽车</div>
+      <div class="py">mashina</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043c\u0430\u0448\u0438\u043d\u0430")'>朗读</button>
+        <button onclick='copyText("\u043c\u0430\u0448\u0438\u043d\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="дорога" data-cn="道路" data-scene="5">
+      <div class="num">47</div>
+      <div class="imgbox">🛣️</div>
+      <div class="ru speakable" onclick="speakText("\u0434\u043e\u0440\u043e\u0433\u0430")">дорога</div>
+      <div class="cn">道路</div>
+      <div class="py">doroga</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0434\u043e\u0440\u043e\u0433\u0430")'>朗读</button>
+        <button onclick='copyText("\u0434\u043e\u0440\u043e\u0433\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="светофор" data-cn="红绿灯" data-scene="5">
+      <div class="num">48</div>
+      <div class="imgbox">🚦</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u0432\u0435\u0442\u043e\u0444\u043e\u0440")">светофор</div>
+      <div class="cn">红绿灯</div>
+      <div class="py">svetofor</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u0432\u0435\u0442\u043e\u0444\u043e\u0440")'>朗读</button>
+        <button onclick='copyText("\u0441\u0432\u0435\u0442\u043e\u0444\u043e\u0440")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="велосипед" data-cn="自行车" data-scene="5">
+      <div class="num">49</div>
+      <div class="imgbox">🚲</div>
+      <div class="ru speakable" onclick="speakText("\u0432\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434")">велосипед</div>
+      <div class="cn">自行车</div>
+      <div class="py">velosiped</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0432\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434")'>朗读</button>
+        <button onclick='copyText("\u0432\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="ключ" data-cn="钥匙" data-scene="5">
+      <div class="num">50</div>
+      <div class="imgbox">🔑</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u043b\u044e\u0447")">ключ</div>
+      <div class="cn">钥匙</div>
+      <div class="py">klyuch</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u043b\u044e\u0447")'>朗读</button>
+        <button onclick='copyText("\u043a\u043b\u044e\u0447")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="школа" data-cn="学校" data-scene="6">
+      <div class="num">51</div>
+      <div class="imgbox">🏫</div>
+      <div class="ru speakable" onclick="speakText("\u0448\u043a\u043e\u043b\u0430")">школа</div>
+      <div class="cn">学校</div>
+      <div class="py">shkola</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0448\u043a\u043e\u043b\u0430")'>朗读</button>
+        <button onclick='copyText("\u0448\u043a\u043e\u043b\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="книга" data-cn="书" data-scene="6">
+      <div class="num">52</div>
+      <div class="imgbox">📘</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u043d\u0438\u0433\u0430")">книга</div>
+      <div class="cn">书</div>
+      <div class="py">kniga</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u043d\u0438\u0433\u0430")'>朗读</button>
+        <button onclick='copyText("\u043a\u043d\u0438\u0433\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="тетрадь" data-cn="笔记本" data-scene="6">
+      <div class="num">53</div>
+      <div class="imgbox">📓</div>
+      <div class="ru speakable" onclick="speakText("\u0442\u0435\u0442\u0440\u0430\u0434\u044c")">тетрадь</div>
+      <div class="cn">笔记本</div>
+      <div class="py">tetrad</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0442\u0435\u0442\u0440\u0430\u0434\u044c")'>朗读</button>
+        <button onclick='copyText("\u0442\u0435\u0442\u0440\u0430\u0434\u044c")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="ручка" data-cn="笔" data-scene="6">
+      <div class="num">54</div>
+      <div class="imgbox">🖊️</div>
+      <div class="ru speakable" onclick="speakText("\u0440\u0443\u0447\u043a\u0430")">ручка</div>
+      <div class="cn">笔</div>
+      <div class="py">ruchka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0440\u0443\u0447\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0440\u0443\u0447\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="карандаш" data-cn="铅笔" data-scene="6">
+      <div class="num">55</div>
+      <div class="imgbox">✏️</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u0430\u0440\u0430\u043d\u0434\u0430\u0448")">карандаш</div>
+      <div class="cn">铅笔</div>
+      <div class="py">karandash</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u0430\u0440\u0430\u043d\u0434\u0430\u0448")'>朗读</button>
+        <button onclick='copyText("\u043a\u0430\u0440\u0430\u043d\u0434\u0430\u0448")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="рюкзак" data-cn="书包" data-scene="6">
+      <div class="num">56</div>
+      <div class="imgbox">🎒</div>
+      <div class="ru speakable" onclick="speakText("\u0440\u044e\u043a\u0437\u0430\u043a")">рюкзак</div>
+      <div class="cn">书包</div>
+      <div class="py">ryukzak</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0440\u044e\u043a\u0437\u0430\u043a")'>朗读</button>
+        <button onclick='copyText("\u0440\u044e\u043a\u0437\u0430\u043a")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="учитель" data-cn="老师" data-scene="6">
+      <div class="num">57</div>
+      <div class="imgbox">👨‍🏫</div>
+      <div class="ru speakable" onclick="speakText("\u0443\u0447\u0438\u0442\u0435\u043b\u044c")">учитель</div>
+      <div class="cn">老师</div>
+      <div class="py">uchitel</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0443\u0447\u0438\u0442\u0435\u043b\u044c")'>朗读</button>
+        <button onclick='copyText("\u0443\u0447\u0438\u0442\u0435\u043b\u044c")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="урок" data-cn="课" data-scene="6">
+      <div class="num">58</div>
+      <div class="imgbox">📚</div>
+      <div class="ru speakable" onclick="speakText("\u0443\u0440\u043e\u043a")">урок</div>
+      <div class="cn">课</div>
+      <div class="py">urok</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0443\u0440\u043e\u043a")'>朗读</button>
+        <button onclick='copyText("\u0443\u0440\u043e\u043a")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="доска" data-cn="黑板" data-scene="6">
+      <div class="num">59</div>
+      <div class="imgbox">⬛</div>
+      <div class="ru speakable" onclick="speakText("\u0434\u043e\u0441\u043a\u0430")">доска</div>
+      <div class="cn">黑板</div>
+      <div class="py">doska</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0434\u043e\u0441\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0434\u043e\u0441\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="вопрос" data-cn="问题" data-scene="6">
+      <div class="num">60</div>
+      <div class="imgbox">❓</div>
+      <div class="ru speakable" onclick="speakText("\u0432\u043e\u043f\u0440\u043e\u0441")">вопрос</div>
+      <div class="cn">问题</div>
+      <div class="py">vopros</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0432\u043e\u043f\u0440\u043e\u0441")'>朗读</button>
+        <button onclick='copyText("\u0432\u043e\u043f\u0440\u043e\u0441")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="телефон" data-cn="手机" data-scene="7">
+      <div class="num">61</div>
+      <div class="imgbox">📱</div>
+      <div class="ru speakable" onclick="speakText("\u0442\u0435\u043b\u0435\u0444\u043e\u043d")">телефон</div>
+      <div class="cn">手机</div>
+      <div class="py">telefon</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0442\u0435\u043b\u0435\u0444\u043e\u043d")'>朗读</button>
+        <button onclick='copyText("\u0442\u0435\u043b\u0435\u0444\u043e\u043d")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="наушники" data-cn="耳机" data-scene="7">
+      <div class="num">62</div>
+      <div class="imgbox">🎧</div>
+      <div class="ru speakable" onclick="speakText("\u043d\u0430\u0443\u0448\u043d\u0438\u043a\u0438")">наушники</div>
+      <div class="cn">耳机</div>
+      <div class="py">naushniki</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043d\u0430\u0443\u0448\u043d\u0438\u043a\u0438")'>朗读</button>
+        <button onclick='copyText("\u043d\u0430\u0443\u0448\u043d\u0438\u043a\u0438")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="экран" data-cn="屏幕" data-scene="7">
+      <div class="num">63</div>
+      <div class="imgbox">🖥️</div>
+      <div class="ru speakable" onclick="speakText("\u044d\u043a\u0440\u0430\u043d")">экран</div>
+      <div class="cn">屏幕</div>
+      <div class="py">ekran</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u044d\u043a\u0440\u0430\u043d")'>朗读</button>
+        <button onclick='copyText("\u044d\u043a\u0440\u0430\u043d")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="зарядка" data-cn="充电器" data-scene="7">
+      <div class="num">64</div>
+      <div class="imgbox">🔌</div>
+      <div class="ru speakable" onclick="speakText("\u0437\u0430\u0440\u044f\u0434\u043a\u0430")">зарядка</div>
+      <div class="cn">充电器</div>
+      <div class="py">zaryadka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0437\u0430\u0440\u044f\u0434\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0437\u0430\u0440\u044f\u0434\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="сообщение" data-cn="消息" data-scene="7">
+      <div class="num">65</div>
+      <div class="imgbox">💬</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435")">сообщение</div>
+      <div class="cn">消息</div>
+      <div class="py">soobshchenie</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435")'>朗读</button>
+        <button onclick='copyText("\u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="музыка" data-cn="音乐" data-scene="7">
+      <div class="num">66</div>
+      <div class="imgbox">🎵</div>
+      <div class="ru speakable" onclick="speakText("\u043c\u0443\u0437\u044b\u043a\u0430")">музыка</div>
+      <div class="cn">音乐</div>
+      <div class="py">muzyka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043c\u0443\u0437\u044b\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u043c\u0443\u0437\u044b\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="фото" data-cn="照片" data-scene="7">
+      <div class="num">67</div>
+      <div class="imgbox">📷</div>
+      <div class="ru speakable" onclick="speakText("\u0444\u043e\u0442\u043e")">фото</div>
+      <div class="cn">照片</div>
+      <div class="py">foto</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0444\u043e\u0442\u043e")'>朗读</button>
+        <button onclick='copyText("\u0444\u043e\u0442\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="видео" data-cn="视频" data-scene="7">
+      <div class="num">68</div>
+      <div class="imgbox">🎬</div>
+      <div class="ru speakable" onclick="speakText("\u0432\u0438\u0434\u0435\u043e")">видео</div>
+      <div class="cn">视频</div>
+      <div class="py">video</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0432\u0438\u0434\u0435\u043e")'>朗读</button>
+        <button onclick='copyText("\u0432\u0438\u0434\u0435\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="интернет" data-cn="网络" data-scene="7">
+      <div class="num">69</div>
+      <div class="imgbox">🌐</div>
+      <div class="ru speakable" onclick="speakText("\u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442")">интернет</div>
+      <div class="cn">网络</div>
+      <div class="py">internet</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442")'>朗读</button>
+        <button onclick='copyText("\u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="звонок" data-cn="电话" data-scene="7">
+      <div class="num">70</div>
+      <div class="imgbox">📞</div>
+      <div class="ru speakable" onclick="speakText("\u0437\u0432\u043e\u043d\u043e\u043a")">звонок</div>
+      <div class="cn">电话</div>
+      <div class="py">zvonok</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0437\u0432\u043e\u043d\u043e\u043a")'>朗读</button>
+        <button onclick='copyText("\u0437\u0432\u043e\u043d\u043e\u043a")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="кафе" data-cn="咖啡馆" data-scene="8">
+      <div class="num">71</div>
+      <div class="imgbox">☕</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u0430\u0444\u0435")">кафе</div>
+      <div class="cn">咖啡馆</div>
+      <div class="py">kafe</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u0430\u0444\u0435")'>朗读</button>
+        <button onclick='copyText("\u043a\u0430\u0444\u0435")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="меню" data-cn="菜单" data-scene="8">
+      <div class="num">72</div>
+      <div class="imgbox">📋</div>
+      <div class="ru speakable" onclick="speakText("\u043c\u0435\u043d\u044e")">меню</div>
+      <div class="cn">菜单</div>
+      <div class="py">menyu</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043c\u0435\u043d\u044e")'>朗读</button>
+        <button onclick='copyText("\u043c\u0435\u043d\u044e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="кофе" data-cn="咖啡" data-scene="8">
+      <div class="num">73</div>
+      <div class="imgbox">☕</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u043e\u0444\u0435")">кофе</div>
+      <div class="cn">咖啡</div>
+      <div class="py">kofe</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u043e\u0444\u0435")'>朗读</button>
+        <button onclick='copyText("\u043a\u043e\u0444\u0435")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="сок" data-cn="果汁" data-scene="8">
+      <div class="num">74</div>
+      <div class="imgbox">🧃</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u043e\u043a")">сок</div>
+      <div class="cn">果汁</div>
+      <div class="py">sok</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u043e\u043a")'>朗读</button>
+        <button onclick='copyText("\u0441\u043e\u043a")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="суп" data-cn="汤" data-scene="8">
+      <div class="num">75</div>
+      <div class="imgbox">🍲</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u0443\u043f")">суп</div>
+      <div class="cn">汤</div>
+      <div class="py">sup</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u0443\u043f")'>朗读</button>
+        <button onclick='copyText("\u0441\u0443\u043f")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="рис" data-cn="米饭" data-scene="8">
+      <div class="num">76</div>
+      <div class="imgbox">🍚</div>
+      <div class="ru speakable" onclick="speakText("\u0440\u0438\u0441")">рис</div>
+      <div class="cn">米饭</div>
+      <div class="py">ris</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0440\u0438\u0441")'>朗读</button>
+        <button onclick='copyText("\u0440\u0438\u0441")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="мясо" data-cn="肉" data-scene="8">
+      <div class="num">77</div>
+      <div class="imgbox">🥩</div>
+      <div class="ru speakable" onclick="speakText("\u043c\u044f\u0441\u043e")">мясо</div>
+      <div class="cn">肉</div>
+      <div class="py">myaso</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043c\u044f\u0441\u043e")'>朗读</button>
+        <button onclick='copyText("\u043c\u044f\u0441\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="салат" data-cn="沙拉" data-scene="8">
+      <div class="num">78</div>
+      <div class="imgbox">🥗</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u0430\u043b\u0430\u0442")">салат</div>
+      <div class="cn">沙拉</div>
+      <div class="py">salat</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u0430\u043b\u0430\u0442")'>朗读</button>
+        <button onclick='copyText("\u0441\u0430\u043b\u0430\u0442")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="счёт" data-cn="账单" data-scene="8">
+      <div class="num">79</div>
+      <div class="imgbox">🧾</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u0447\u0451\u0442")">счёт</div>
+      <div class="cn">账单</div>
+      <div class="py">schyot</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u0447\u0451\u0442")'>朗读</button>
+        <button onclick='copyText("\u0441\u0447\u0451\u0442")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="столик" data-cn="小桌" data-scene="8">
+      <div class="num">80</div>
+      <div class="imgbox">🪑</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u0442\u043e\u043b\u0438\u043a")">столик</div>
+      <div class="cn">小桌</div>
+      <div class="py">stolik</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u0442\u043e\u043b\u0438\u043a")'>朗读</button>
+        <button onclick='copyText("\u0441\u0442\u043e\u043b\u0438\u043a")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="голова" data-cn="头" data-scene="9">
+      <div class="num">81</div>
+      <div class="imgbox">🙂</div>
+      <div class="ru speakable" onclick="speakText("\u0433\u043e\u043b\u043e\u0432\u0430")">голова</div>
+      <div class="cn">头</div>
+      <div class="py">golova</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0433\u043e\u043b\u043e\u0432\u0430")'>朗读</button>
+        <button onclick='copyText("\u0433\u043e\u043b\u043e\u0432\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="рука" data-cn="手" data-scene="9">
+      <div class="num">82</div>
+      <div class="imgbox">✋</div>
+      <div class="ru speakable" onclick="speakText("\u0440\u0443\u043a\u0430")">рука</div>
+      <div class="cn">手</div>
+      <div class="py">ruka</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0440\u0443\u043a\u0430")'>朗读</button>
+        <button onclick='copyText("\u0440\u0443\u043a\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="нога" data-cn="腿" data-scene="9">
+      <div class="num">83</div>
+      <div class="imgbox">🦵</div>
+      <div class="ru speakable" onclick="speakText("\u043d\u043e\u0433\u0430")">нога</div>
+      <div class="cn">腿</div>
+      <div class="py">noga</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043d\u043e\u0433\u0430")'>朗读</button>
+        <button onclick='copyText("\u043d\u043e\u0433\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="глаз" data-cn="眼睛" data-scene="9">
+      <div class="num">84</div>
+      <div class="imgbox">👁️</div>
+      <div class="ru speakable" onclick="speakText("\u0433\u043b\u0430\u0437")">глаз</div>
+      <div class="cn">眼睛</div>
+      <div class="py">glaz</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0433\u043b\u0430\u0437")'>朗读</button>
+        <button onclick='copyText("\u0433\u043b\u0430\u0437")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="ухо" data-cn="耳朵" data-scene="9">
+      <div class="num">85</div>
+      <div class="imgbox">👂</div>
+      <div class="ru speakable" onclick="speakText("\u0443\u0445\u043e")">ухо</div>
+      <div class="cn">耳朵</div>
+      <div class="py">ukho</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0443\u0445\u043e")'>朗读</button>
+        <button onclick='copyText("\u0443\u0445\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="нос" data-cn="鼻子" data-scene="9">
+      <div class="num">86</div>
+      <div class="imgbox">👃</div>
+      <div class="ru speakable" onclick="speakText("\u043d\u043e\u0441")">нос</div>
+      <div class="cn">鼻子</div>
+      <div class="py">nos</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043d\u043e\u0441")'>朗读</button>
+        <button onclick='copyText("\u043d\u043e\u0441")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="рот" data-cn="嘴" data-scene="9">
+      <div class="num">87</div>
+      <div class="imgbox">👄</div>
+      <div class="ru speakable" onclick="speakText("\u0440\u043e\u0442")">рот</div>
+      <div class="cn">嘴</div>
+      <div class="py">rot</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0440\u043e\u0442")'>朗读</button>
+        <button onclick='copyText("\u0440\u043e\u0442")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="сердце" data-cn="心脏/心" data-scene="9">
+      <div class="num">88</div>
+      <div class="imgbox">❤️</div>
+      <div class="ru speakable" onclick="speakText("\u0441\u0435\u0440\u0434\u0446\u0435")">сердце</div>
+      <div class="cn">心脏/心</div>
+      <div class="py">serdtse</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0441\u0435\u0440\u0434\u0446\u0435")'>朗读</button>
+        <button onclick='copyText("\u0441\u0435\u0440\u0434\u0446\u0435")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="температура" data-cn="体温" data-scene="9">
+      <div class="num">89</div>
+      <div class="imgbox">🌡️</div>
+      <div class="ru speakable" onclick="speakText("\u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430")">температура</div>
+      <div class="cn">体温</div>
+      <div class="py">temperatura</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430")'>朗读</button>
+        <button onclick='copyText("\u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="лекарство" data-cn="药" data-scene="9">
+      <div class="num">90</div>
+      <div class="imgbox">💊</div>
+      <div class="ru speakable" onclick="speakText("\u043b\u0435\u043a\u0430\u0440\u0441\u0442\u0432\u043e")">лекарство</div>
+      <div class="cn">药</div>
+      <div class="py">lekarstvo</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043b\u0435\u043a\u0430\u0440\u0441\u0442\u0432\u043e")'>朗读</button>
+        <button onclick='copyText("\u043b\u0435\u043a\u0430\u0440\u0441\u0442\u0432\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="деньги" data-cn="钱" data-scene="10">
+      <div class="num">91</div>
+      <div class="imgbox">💵</div>
+      <div class="ru speakable" onclick="speakText("\u0434\u0435\u043d\u044c\u0433\u0438")">деньги</div>
+      <div class="cn">钱</div>
+      <div class="py">dengi</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0434\u0435\u043d\u044c\u0433\u0438")'>朗读</button>
+        <button onclick='copyText("\u0434\u0435\u043d\u044c\u0433\u0438")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="карта" data-cn="卡" data-scene="10">
+      <div class="num">92</div>
+      <div class="imgbox">💳</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u0430\u0440\u0442\u0430")">карта</div>
+      <div class="cn">卡</div>
+      <div class="py">karta</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u0430\u0440\u0442\u0430")'>朗读</button>
+        <button onclick='copyText("\u043a\u0430\u0440\u0442\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="цена" data-cn="价格" data-scene="10">
+      <div class="num">93</div>
+      <div class="imgbox">🏷️</div>
+      <div class="ru speakable" onclick="speakText("\u0446\u0435\u043d\u0430")">цена</div>
+      <div class="cn">价格</div>
+      <div class="py">tsena</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0446\u0435\u043d\u0430")'>朗读</button>
+        <button onclick='copyText("\u0446\u0435\u043d\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="касса" data-cn="收银台" data-scene="10">
+      <div class="num">94</div>
+      <div class="imgbox">🧾</div>
+      <div class="ru speakable" onclick="speakText("\u043a\u0430\u0441\u0441\u0430")">касса</div>
+      <div class="cn">收银台</div>
+      <div class="py">kassa</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043a\u0430\u0441\u0441\u0430")'>朗读</button>
+        <button onclick='copyText("\u043a\u0430\u0441\u0441\u0430")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="пакет" data-cn="袋子" data-scene="10">
+      <div class="num">95</div>
+      <div class="imgbox">🛍️</div>
+      <div class="ru speakable" onclick="speakText("\u043f\u0430\u043a\u0435\u0442")">пакет</div>
+      <div class="cn">袋子</div>
+      <div class="py">paket</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043f\u0430\u043a\u0435\u0442")'>朗读</button>
+        <button onclick='copyText("\u043f\u0430\u043a\u0435\u0442")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="рынок" data-cn="市场" data-scene="10">
+      <div class="num">96</div>
+      <div class="imgbox">🛒</div>
+      <div class="ru speakable" onclick="speakText("\u0440\u044b\u043d\u043e\u043a")">рынок</div>
+      <div class="cn">市场</div>
+      <div class="py">rynok</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0440\u044b\u043d\u043e\u043a")'>朗读</button>
+        <button onclick='copyText("\u0440\u044b\u043d\u043e\u043a")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="молоко" data-cn="牛奶" data-scene="10">
+      <div class="num">97</div>
+      <div class="imgbox">🥛</div>
+      <div class="ru speakable" onclick="speakText("\u043c\u043e\u043b\u043e\u043a\u043e")">молоко</div>
+      <div class="cn">牛奶</div>
+      <div class="py">moloko</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u043c\u043e\u043b\u043e\u043a\u043e")'>朗读</button>
+        <button onclick='copyText("\u043c\u043e\u043b\u043e\u043a\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="яйцо" data-cn="鸡蛋" data-scene="10">
+      <div class="num">98</div>
+      <div class="imgbox">🥚</div>
+      <div class="ru speakable" onclick="speakText("\u044f\u0439\u0446\u043e")">яйцо</div>
+      <div class="cn">鸡蛋</div>
+      <div class="py">yaytso</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u044f\u0439\u0446\u043e")'>朗读</button>
+        <button onclick='copyText("\u044f\u0439\u0446\u043e")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="банан" data-cn="香蕉" data-scene="10">
+      <div class="num">99</div>
+      <div class="imgbox">🍌</div>
+      <div class="ru speakable" onclick="speakText("\u0431\u0430\u043d\u0430\u043d")">банан</div>
+      <div class="cn">香蕉</div>
+      <div class="py">banan</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0431\u0430\u043d\u0430\u043d")'>朗读</button>
+        <button onclick='copyText("\u0431\u0430\u043d\u0430\u043d")'>复制俄语</button>
+      </div>
+    </article>
+    
+    <article class="card" data-ru="время" data-cn="时间" data-scene="10">
+      <div class="num">100</div>
+      <div class="imgbox">⌚</div>
+      <div class="ru speakable" onclick="speakText("\u0432\u0440\u0435\u043c\u044f")">время</div>
+      <div class="cn">时间</div>
+      <div class="py">vremya</div>
+      <div class="mini-actions">
+        <button onclick='speakText("\u0432\u0440\u0435\u043c\u044f")'>朗读</button>
+        <button onclick='copyText("\u0432\u0440\u0435\u043c\u044f")'>复制俄语</button>
+      </div>
+    </article>
+    
+    </div>
+
+    <h2 class="section-title" id="scenes">10 个组合场景</h2>
+    <div class="scene-list">
+      
+    <section class="scene-card" id="scene-1">
+      <div class="scene-top">
+        <div>
+          <h3>1. 房间里</h3>
+          <p>先从最具体、最静态的名词开始。</p>
+        </div>
+        <div class="scene-emoji">🛏️💡🚪</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u043a\u043e\u043c\u043d\u0430\u0442\u0430")">🛏️ комната</span><span class="chip speakable" onclick="speakText("\u043a\u0440\u043e\u0432\u0430\u0442\u044c")">🛏️ кровать</span><span class="chip speakable" onclick="speakText("\u043f\u043e\u0434\u0443\u0448\u043a\u0430")">🛌 подушка</span><span class="chip speakable" onclick="speakText("\u043e\u0434\u0435\u044f\u043b\u043e")">🧣 одеяло</span><span class="chip speakable" onclick="speakText("\u043b\u0430\u043c\u043f\u0430")">💡 лампа</span><span class="chip speakable" onclick="speakText("\u0441\u0442\u043e\u043b")">🪵 стол</span><span class="chip speakable" onclick="speakText("\u0441\u0442\u0443\u043b")">🪑 стул</span><span class="chip speakable" onclick="speakText("\u043e\u043a\u043d\u043e")">🪟 окно</span><span class="chip speakable" onclick="speakText("\u0434\u0432\u0435\u0440\u044c")">🚪 дверь</span><span class="chip speakable" onclick="speakText("\u0447\u0430\u0441\u044b")">⏰ часы</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 🛏️💡🚪 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0413\u0434\u0435 \u0447\u0430\u0441\u044b?")'>Где часы?</div>
+          <div class="cn-line">时钟在哪儿？</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0427\u0430\u0441\u044b \u043d\u0430 \u0441\u0442\u043e\u043b\u0435 \u0440\u044f\u0434\u043e\u043c \u0441 \u043b\u0430\u043c\u043f\u043e\u0439.")'>Часы на столе рядом с лампой.</div>
+          <div class="cn-line">时钟在桌子上，在台灯旁边。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041e\u0442\u043a\u0440\u043e\u0439 \u0434\u0432\u0435\u0440\u044c \u0438 \u043f\u043e\u0441\u043c\u043e\u0442\u0440\u0438 \u043d\u0430 \u043e\u043a\u043d\u043e.")'>Открой дверь и посмотри на окно.</div>
+          <div class="cn-line">把门打开，然后看一下窗户。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041f\u043e\u0434\u0443\u0448\u043a\u0430 \u0438 \u043e\u0434\u0435\u044f\u043b\u043e \u043b\u0435\u0436\u0430\u0442 \u043d\u0430 \u043a\u0440\u043e\u0432\u0430\u0442\u0438.")'>Подушка и одеяло лежат на кровати.</div>
+          <div class="cn-line">枕头和被子在床上。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u0413\u0434\u0435 \u0447\u0430\u0441\u044b?", "\u0427\u0430\u0441\u044b \u043d\u0430 \u0441\u0442\u043e\u043b\u0435 \u0440\u044f\u0434\u043e\u043c \u0441 \u043b\u0430\u043c\u043f\u043e\u0439.", "\u041e\u0442\u043a\u0440\u043e\u0439 \u0434\u0432\u0435\u0440\u044c \u0438 \u043f\u043e\u0441\u043c\u043e\u0442\u0440\u0438 \u043d\u0430 \u043e\u043a\u043d\u043e.", "\u041f\u043e\u0434\u0443\u0448\u043a\u0430 \u0438 \u043e\u0434\u0435\u044f\u043b\u043e \u043b\u0435\u0436\u0430\u0442 \u043d\u0430 \u043a\u0440\u043e\u0432\u0430\u0442\u0438."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    <section class="scene-card" id="scene-2">
+      <div class="scene-top">
+        <div>
+          <h3>2. 浴室里</h3>
+          <p>加入动作感更强的日常清洁场景。</p>
+        </div>
+        <div class="scene-emoji">🛁🪥🚿</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u0432\u0430\u043d\u043d\u0430\u044f")">🛁 ванная</span><span class="chip speakable" onclick="speakText("\u0437\u0435\u0440\u043a\u0430\u043b\u043e")">🪞 зеркало</span><span class="chip speakable" onclick="speakText("\u0437\u0443\u0431\u043d\u0430\u044f \u0449\u0451\u0442\u043a\u0430")">🪥 зубная щётка</span><span class="chip speakable" onclick="speakText("\u0437\u0443\u0431\u043d\u0430\u044f \u043f\u0430\u0441\u0442\u0430")">🧴 зубная паста</span><span class="chip speakable" onclick="speakText("\u043f\u043e\u043b\u043e\u0442\u0435\u043d\u0446\u0435")">🧻 полотенце</span><span class="chip speakable" onclick="speakText("\u043c\u044b\u043b\u043e")">🧼 мыло</span><span class="chip speakable" onclick="speakText("\u0434\u0443\u0448")">🚿 душ</span><span class="chip speakable" onclick="speakText("\u0448\u0430\u043c\u043f\u0443\u043d\u044c")">🧴 шампунь</span><span class="chip speakable" onclick="speakText("\u0432\u043e\u0434\u0430")">💧 вода</span><span class="chip speakable" onclick="speakText("\u0440\u0430\u043a\u043e\u0432\u0438\u043d\u0430")">🚰 раковина</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 🛁🪥🚿 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0413\u0434\u0435 \u0437\u0443\u0431\u043d\u0430\u044f \u0449\u0451\u0442\u043a\u0430 \u0438 \u043f\u0430\u0441\u0442\u0430?")'>Где зубная щётка и паста?</div>
+          <div class="cn-line">牙刷和牙膏在哪儿？</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041e\u043d\u0438 \u0443 \u0440\u0430\u043a\u043e\u0432\u0438\u043d\u044b, \u0440\u044f\u0434\u043e\u043c \u0441 \u043c\u044b\u043b\u043e\u043c.")'>Они у раковины, рядом с мылом.</div>
+          <div class="cn-line">它们在洗手池边，在肥皂旁边。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041f\u043e\u0441\u043b\u0435 \u0434\u0443\u0448\u0430 \u0432\u043e\u0437\u044c\u043c\u0438 \u043f\u043e\u043b\u043e\u0442\u0435\u043d\u0446\u0435.")'>После душа возьми полотенце.</div>
+          <div class="cn-line">洗完澡以后拿毛巾。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0412 \u0432\u0430\u043d\u043d\u043e\u0439 \u0435\u0441\u0442\u044c \u0432\u043e\u0434\u0430 \u0438 \u0448\u0430\u043c\u043f\u0443\u043d\u044c.")'>В ванной есть вода и шампунь.</div>
+          <div class="cn-line">浴室里有水和洗发水。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u0413\u0434\u0435 \u0437\u0443\u0431\u043d\u0430\u044f \u0449\u0451\u0442\u043a\u0430 \u0438 \u043f\u0430\u0441\u0442\u0430?", "\u041e\u043d\u0438 \u0443 \u0440\u0430\u043a\u043e\u0432\u0438\u043d\u044b, \u0440\u044f\u0434\u043e\u043c \u0441 \u043c\u044b\u043b\u043e\u043c.", "\u041f\u043e\u0441\u043b\u0435 \u0434\u0443\u0448\u0430 \u0432\u043e\u0437\u044c\u043c\u0438 \u043f\u043e\u043b\u043e\u0442\u0435\u043d\u0446\u0435.", "\u0412 \u0432\u0430\u043d\u043d\u043e\u0439 \u0435\u0441\u0442\u044c \u0432\u043e\u0434\u0430 \u0438 \u0448\u0430\u043c\u043f\u0443\u043d\u044c."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    <section class="scene-card" id="scene-3">
+      <div class="scene-top">
+        <div>
+          <h3>3. 厨房里</h3>
+          <p>进入你最常用的吃喝词汇。</p>
+        </div>
+        <div class="scene-emoji">🍽️☕🍎</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u043a\u0443\u0445\u043d\u044f")">🍽️ кухня</span><span class="chip speakable" onclick="speakText("\u0445\u043e\u043b\u043e\u0434\u0438\u043b\u044c\u043d\u0438\u043a")">🧊 холодильник</span><span class="chip speakable" onclick="speakText("\u0447\u0430\u0448\u043a\u0430")">☕ чашка</span><span class="chip speakable" onclick="speakText("\u0442\u0430\u0440\u0435\u043b\u043a\u0430")">🍽️ тарелка</span><span class="chip speakable" onclick="speakText("\u043b\u043e\u0436\u043a\u0430")">🥄 ложка</span><span class="chip speakable" onclick="speakText("\u0432\u0438\u043b\u043a\u0430")">🍴 вилка</span><span class="chip speakable" onclick="speakText("\u043d\u043e\u0436")">🔪 нож</span><span class="chip speakable" onclick="speakText("\u0447\u0430\u0439")">🍵 чай</span><span class="chip speakable" onclick="speakText("\u0445\u043b\u0435\u0431")">🍞 хлеб</span><span class="chip speakable" onclick="speakText("\u044f\u0431\u043b\u043e\u043a\u043e")">🍎 яблоко</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 🍽️☕🍎 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041e\u0442\u043a\u0440\u043e\u0439 \u0445\u043e\u043b\u043e\u0434\u0438\u043b\u044c\u043d\u0438\u043a.")'>Открой холодильник.</div>
+          <div class="cn-line">打开冰箱。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0427\u0430\u0448\u043a\u0430, \u0442\u0430\u0440\u0435\u043b\u043a\u0430, \u043b\u043e\u0436\u043a\u0430 \u0438 \u0432\u0438\u043b\u043a\u0430 \u0443\u0436\u0435 \u043d\u0430 \u0441\u0442\u043e\u043b\u0435.")'>Чашка, тарелка, ложка и вилка уже на столе.</div>
+          <div class="cn-line">杯子、盘子、勺子和叉子已经在桌上了。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u042f \u0445\u043e\u0447\u0443 \u0447\u0430\u0439, \u0445\u043b\u0435\u0431 \u0438 \u044f\u0431\u043b\u043e\u043a\u043e.")'>Я хочу чай, хлеб и яблоко.</div>
+          <div class="cn-line">我想要茶、面包和苹果。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041d\u043e\u0436 \u043b\u0435\u0436\u0438\u0442 \u0440\u044f\u0434\u043e\u043c \u0441 \u0442\u0430\u0440\u0435\u043b\u043a\u043e\u0439.")'>Нож лежит рядом с тарелкой.</div>
+          <div class="cn-line">刀在盘子旁边。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u041e\u0442\u043a\u0440\u043e\u0439 \u0445\u043e\u043b\u043e\u0434\u0438\u043b\u044c\u043d\u0438\u043a.", "\u0427\u0430\u0448\u043a\u0430, \u0442\u0430\u0440\u0435\u043b\u043a\u0430, \u043b\u043e\u0436\u043a\u0430 \u0438 \u0432\u0438\u043b\u043a\u0430 \u0443\u0436\u0435 \u043d\u0430 \u0441\u0442\u043e\u043b\u0435.", "\u042f \u0445\u043e\u0447\u0443 \u0447\u0430\u0439, \u0445\u043b\u0435\u0431 \u0438 \u044f\u0431\u043b\u043e\u043a\u043e.", "\u041d\u043e\u0436 \u043b\u0435\u0436\u0438\u0442 \u0440\u044f\u0434\u043e\u043c \u0441 \u0442\u0430\u0440\u0435\u043b\u043a\u043e\u0439."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    <section class="scene-card" id="scene-4">
+      <div class="scene-top">
+        <div>
+          <h3>4. 出门前</h3>
+          <p>从物品识别过渡到“我需要什么”。</p>
+        </div>
+        <div class="scene-emoji">🧥👟☂️</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u0440\u0443\u0431\u0430\u0448\u043a\u0430")">👔 рубашка</span><span class="chip speakable" onclick="speakText("\u0444\u0443\u0442\u0431\u043e\u043b\u043a\u0430")">👕 футболка</span><span class="chip speakable" onclick="speakText("\u043a\u0443\u0440\u0442\u043a\u0430")">🧥 куртка</span><span class="chip speakable" onclick="speakText("\u0431\u0440\u044e\u043a\u0438")">👖 брюки</span><span class="chip speakable" onclick="speakText("\u043d\u043e\u0441\u043a\u0438")">🧦 носки</span><span class="chip speakable" onclick="speakText("\u043e\u0431\u0443\u0432\u044c")">👟 обувь</span><span class="chip speakable" onclick="speakText("\u0448\u0430\u043f\u043a\u0430")">🧢 шапка</span><span class="chip speakable" onclick="speakText("\u0441\u0443\u043c\u043a\u0430")">👜 сумка</span><span class="chip speakable" onclick="speakText("\u043a\u0430\u0440\u043c\u0430\u043d")">🫳 карман</span><span class="chip speakable" onclick="speakText("\u0437\u043e\u043d\u0442")">☂️ зонт</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 🧥👟☂️ 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0413\u0434\u0435 \u043c\u043e\u044f \u043a\u0443\u0440\u0442\u043a\u0430?")'>Где моя куртка?</div>
+          <div class="cn-line">我的夹克在哪儿？</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041a\u0443\u0440\u0442\u043a\u0430 \u043d\u0430 \u0441\u0442\u0443\u043b\u0435, \u0430 \u043e\u0431\u0443\u0432\u044c \u0443 \u0434\u0432\u0435\u0440\u0438.")'>Куртка на стуле, а обувь у двери.</div>
+          <div class="cn-line">夹克在椅子上，鞋在门边。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041f\u043e\u043b\u043e\u0436\u0438 \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0432 \u043a\u0430\u0440\u043c\u0430\u043d \u0438 \u0432\u043e\u0437\u044c\u043c\u0438 \u0441\u0443\u043c\u043a\u0443.")'>Положи телефон в карман и возьми сумку.</div>
+          <div class="cn-line">把手机放进口袋，然后拿上包。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0415\u0441\u043b\u0438 \u0438\u0434\u0451\u0442 \u0434\u043e\u0436\u0434\u044c, \u043d\u0435 \u0437\u0430\u0431\u0443\u0434\u044c \u0437\u043e\u043d\u0442.")'>Если идёт дождь, не забудь зонт.</div>
+          <div class="cn-line">如果下雨，别忘了雨伞。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u0413\u0434\u0435 \u043c\u043e\u044f \u043a\u0443\u0440\u0442\u043a\u0430?", "\u041a\u0443\u0440\u0442\u043a\u0430 \u043d\u0430 \u0441\u0442\u0443\u043b\u0435, \u0430 \u043e\u0431\u0443\u0432\u044c \u0443 \u0434\u0432\u0435\u0440\u0438.", "\u041f\u043e\u043b\u043e\u0436\u0438 \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0432 \u043a\u0430\u0440\u043c\u0430\u043d \u0438 \u0432\u043e\u0437\u044c\u043c\u0438 \u0441\u0443\u043c\u043a\u0443.", "\u0415\u0441\u043b\u0438 \u0438\u0434\u0451\u0442 \u0434\u043e\u0436\u0434\u044c, \u043d\u0435 \u0437\u0430\u0431\u0443\u0434\u044c \u0437\u043e\u043d\u0442."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    <section class="scene-card" id="scene-5">
+      <div class="scene-top">
+        <div>
+          <h3>5. 街上和交通</h3>
+          <p>把静态名词放进移动路线里。</p>
+        </div>
+        <div class="scene-emoji">🚏🚌🚦</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u0443\u043b\u0438\u0446\u0430")">🛣️ улица</span><span class="chip speakable" onclick="speakText("\u0434\u043e\u043c")">🏠 дом</span><span class="chip speakable" onclick="speakText("\u043c\u0430\u0433\u0430\u0437\u0438\u043d")">🏪 магазин</span><span class="chip speakable" onclick="speakText("\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430")">🚏 остановка</span><span class="chip speakable" onclick="speakText("\u0430\u0432\u0442\u043e\u0431\u0443\u0441")">🚌 автобус</span><span class="chip speakable" onclick="speakText("\u043c\u0430\u0448\u0438\u043d\u0430")">🚗 машина</span><span class="chip speakable" onclick="speakText("\u0434\u043e\u0440\u043e\u0433\u0430")">🛣️ дорога</span><span class="chip speakable" onclick="speakText("\u0441\u0432\u0435\u0442\u043e\u0444\u043e\u0440")">🚦 светофор</span><span class="chip speakable" onclick="speakText("\u0432\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434")">🚲 велосипед</span><span class="chip speakable" onclick="speakText("\u043a\u043b\u044e\u0447")">🔑 ключ</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 🚏🚌🚦 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041c\u044b \u0438\u0434\u0451\u043c \u043f\u043e \u0443\u043b\u0438\u0446\u0435 \u043a \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0435.")'>Мы идём по улице к остановке.</div>
+          <div class="cn-line">我们沿着街道走向车站。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0410\u0432\u0442\u043e\u0431\u0443\u0441 \u0443\u0436\u0435 \u0443 \u0434\u043e\u0440\u043e\u0433\u0438?")'>Автобус уже у дороги?</div>
+          <div class="cn-line">公交车已经到路边了吗？</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041d\u0435\u0442, \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u043e\u0441\u043c\u043e\u0442\u0440\u0438 \u043d\u0430 \u0441\u0432\u0435\u0442\u043e\u0444\u043e\u0440.")'>Нет, сначала посмотри на светофор.</div>
+          <div class="cn-line">没有，先看红绿灯。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041c\u043e\u044f \u043c\u0430\u0448\u0438\u043d\u0430 \u0443 \u0434\u043e\u043c\u0430, \u0430 \u0432\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434 \u0443 \u043c\u0430\u0433\u0430\u0437\u0438\u043d\u0430.")'>Моя машина у дома, а велосипед у магазина.</div>
+          <div class="cn-line">我的汽车在房子边，自行车在商店旁。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u041c\u044b \u0438\u0434\u0451\u043c \u043f\u043e \u0443\u043b\u0438\u0446\u0435 \u043a \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0435.", "\u0410\u0432\u0442\u043e\u0431\u0443\u0441 \u0443\u0436\u0435 \u0443 \u0434\u043e\u0440\u043e\u0433\u0438?", "\u041d\u0435\u0442, \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u043e\u0441\u043c\u043e\u0442\u0440\u0438 \u043d\u0430 \u0441\u0432\u0435\u0442\u043e\u0444\u043e\u0440.", "\u041c\u043e\u044f \u043c\u0430\u0448\u0438\u043d\u0430 \u0443 \u0434\u043e\u043c\u0430, \u0430 \u0432\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434 \u0443 \u043c\u0430\u0433\u0430\u0437\u0438\u043d\u0430."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    <section class="scene-card" id="scene-6">
+      <div class="scene-top">
+        <div>
+          <h3>6. 学校里</h3>
+          <p>加入学习场景，但仍保持简单句。</p>
+        </div>
+        <div class="scene-emoji">🏫📘✏️</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u0448\u043a\u043e\u043b\u0430")">🏫 школа</span><span class="chip speakable" onclick="speakText("\u043a\u043d\u0438\u0433\u0430")">📘 книга</span><span class="chip speakable" onclick="speakText("\u0442\u0435\u0442\u0440\u0430\u0434\u044c")">📓 тетрадь</span><span class="chip speakable" onclick="speakText("\u0440\u0443\u0447\u043a\u0430")">🖊️ ручка</span><span class="chip speakable" onclick="speakText("\u043a\u0430\u0440\u0430\u043d\u0434\u0430\u0448")">✏️ карандаш</span><span class="chip speakable" onclick="speakText("\u0440\u044e\u043a\u0437\u0430\u043a")">🎒 рюкзак</span><span class="chip speakable" onclick="speakText("\u0443\u0447\u0438\u0442\u0435\u043b\u044c")">👨‍🏫 учитель</span><span class="chip speakable" onclick="speakText("\u0443\u0440\u043e\u043a")">📚 урок</span><span class="chip speakable" onclick="speakText("\u0434\u043e\u0441\u043a\u0430")">⬛ доска</span><span class="chip speakable" onclick="speakText("\u0432\u043e\u043f\u0440\u043e\u0441")">❓ вопрос</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 🏫📘✏️ 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0413\u0434\u0435 \u043c\u043e\u044f \u043a\u043d\u0438\u0433\u0430 \u0438 \u0442\u0435\u0442\u0440\u0430\u0434\u044c?")'>Где моя книга и тетрадь?</div>
+          <div class="cn-line">我的书和笔记本在哪儿？</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041e\u043d\u0438 \u0432 \u0440\u044e\u043a\u0437\u0430\u043a\u0435 \u0432\u043c\u0435\u0441\u0442\u0435 \u0441 \u0440\u0443\u0447\u043a\u043e\u0439 \u0438 \u043a\u0430\u0440\u0430\u043d\u0434\u0430\u0448\u043e\u043c.")'>Они в рюкзаке вместе с ручкой и карандашом.</div>
+          <div class="cn-line">它们在书包里，和笔、铅笔放在一起。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0423\u0447\u0438\u0442\u0435\u043b\u044c \u0443\u0436\u0435 \u043d\u0430\u0447\u0430\u043b \u0443\u0440\u043e\u043a \u0443 \u0434\u043e\u0441\u043a\u0438.")'>Учитель уже начал урок у доски.</div>
+          <div class="cn-line">老师已经在黑板前开始上课了。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0423 \u043c\u0435\u043d\u044f \u0435\u0441\u0442\u044c \u0432\u043e\u043f\u0440\u043e\u0441.")'>У меня есть вопрос.</div>
+          <div class="cn-line">我有一个问题。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u0413\u0434\u0435 \u043c\u043e\u044f \u043a\u043d\u0438\u0433\u0430 \u0438 \u0442\u0435\u0442\u0440\u0430\u0434\u044c?", "\u041e\u043d\u0438 \u0432 \u0440\u044e\u043a\u0437\u0430\u043a\u0435 \u0432\u043c\u0435\u0441\u0442\u0435 \u0441 \u0440\u0443\u0447\u043a\u043e\u0439 \u0438 \u043a\u0430\u0440\u0430\u043d\u0434\u0430\u0448\u043e\u043c.", "\u0423\u0447\u0438\u0442\u0435\u043b\u044c \u0443\u0436\u0435 \u043d\u0430\u0447\u0430\u043b \u0443\u0440\u043e\u043a \u0443 \u0434\u043e\u0441\u043a\u0438.", "\u0423 \u043c\u0435\u043d\u044f \u0435\u0441\u0442\u044c \u0432\u043e\u043f\u0440\u043e\u0441."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    <section class="scene-card" id="scene-7">
+      <div class="scene-top">
+        <div>
+          <h3>7. 手机和数字生活</h3>
+          <p>开始接触你天天都能用到的数码词。</p>
+        </div>
+        <div class="scene-emoji">📱🎧🔌</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u0442\u0435\u043b\u0435\u0444\u043e\u043d")">📱 телефон</span><span class="chip speakable" onclick="speakText("\u043d\u0430\u0443\u0448\u043d\u0438\u043a\u0438")">🎧 наушники</span><span class="chip speakable" onclick="speakText("\u044d\u043a\u0440\u0430\u043d")">🖥️ экран</span><span class="chip speakable" onclick="speakText("\u0437\u0430\u0440\u044f\u0434\u043a\u0430")">🔌 зарядка</span><span class="chip speakable" onclick="speakText("\u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435")">💬 сообщение</span><span class="chip speakable" onclick="speakText("\u043c\u0443\u0437\u044b\u043a\u0430")">🎵 музыка</span><span class="chip speakable" onclick="speakText("\u0444\u043e\u0442\u043e")">📷 фото</span><span class="chip speakable" onclick="speakText("\u0432\u0438\u0434\u0435\u043e")">🎬 видео</span><span class="chip speakable" onclick="speakText("\u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442")">🌐 интернет</span><span class="chip speakable" onclick="speakText("\u0437\u0432\u043e\u043d\u043e\u043a")">📞 звонок</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 📱🎧🔌 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0413\u0434\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0438 \u043d\u0430\u0443\u0448\u043d\u0438\u043a\u0438?")'>Где телефон и наушники?</div>
+          <div class="cn-line">手机和耳机在哪儿？</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0422\u0435\u043b\u0435\u0444\u043e\u043d \u043d\u0430 \u0441\u0442\u043e\u043b\u0435, \u043d\u043e \u0437\u0430\u0440\u044f\u0434\u043a\u0430 \u0432 \u0441\u0443\u043c\u043a\u0435.")'>Телефон на столе, но зарядка в сумке.</div>
+          <div class="cn-line">手机在桌上，但充电器在包里。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u042f \u043f\u043e\u043b\u0443\u0447\u0438\u043b \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0438 \u043f\u043e\u0442\u043e\u043c \u043f\u043e\u0441\u043c\u043e\u0442\u0440\u0435\u043b \u0432\u0438\u0434\u0435\u043e.")'>Я получил сообщение и потом посмотрел видео.</div>
+          <div class="cn-line">我收到了消息，然后看了视频。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041f\u043e\u0441\u043b\u0435 \u0437\u0432\u043e\u043d\u043a\u0430 \u0432\u043a\u043b\u044e\u0447\u0438 \u043c\u0443\u0437\u044b\u043a\u0443 \u0438 \u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442.")'>После звонка включи музыку и интернет.</div>
+          <div class="cn-line">打完电话后打开音乐和网络。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u0413\u0434\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d \u0438 \u043d\u0430\u0443\u0448\u043d\u0438\u043a\u0438?", "\u0422\u0435\u043b\u0435\u0444\u043e\u043d \u043d\u0430 \u0441\u0442\u043e\u043b\u0435, \u043d\u043e \u0437\u0430\u0440\u044f\u0434\u043a\u0430 \u0432 \u0441\u0443\u043c\u043a\u0435.", "\u042f \u043f\u043e\u043b\u0443\u0447\u0438\u043b \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u0438 \u043f\u043e\u0442\u043e\u043c \u043f\u043e\u0441\u043c\u043e\u0442\u0440\u0435\u043b \u0432\u0438\u0434\u0435\u043e.", "\u041f\u043e\u0441\u043b\u0435 \u0437\u0432\u043e\u043d\u043a\u0430 \u0432\u043a\u043b\u044e\u0447\u0438 \u043c\u0443\u0437\u044b\u043a\u0443 \u0438 \u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    <section class="scene-card" id="scene-8">
+      <div class="scene-top">
+        <div>
+          <h3>8. 咖啡馆点单</h3>
+          <p>从名词进入非常短的功能性对话。</p>
+        </div>
+        <div class="scene-emoji">☕📋🧾</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u043a\u0430\u0444\u0435")">☕ кафе</span><span class="chip speakable" onclick="speakText("\u043c\u0435\u043d\u044e")">📋 меню</span><span class="chip speakable" onclick="speakText("\u043a\u043e\u0444\u0435")">☕ кофе</span><span class="chip speakable" onclick="speakText("\u0441\u043e\u043a")">🧃 сок</span><span class="chip speakable" onclick="speakText("\u0441\u0443\u043f")">🍲 суп</span><span class="chip speakable" onclick="speakText("\u0440\u0438\u0441")">🍚 рис</span><span class="chip speakable" onclick="speakText("\u043c\u044f\u0441\u043e")">🥩 мясо</span><span class="chip speakable" onclick="speakText("\u0441\u0430\u043b\u0430\u0442")">🥗 салат</span><span class="chip speakable" onclick="speakText("\u0441\u0447\u0451\u0442")">🧾 счёт</span><span class="chip speakable" onclick="speakText("\u0441\u0442\u043e\u043b\u0438\u043a")">🪑 столик</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 ☕📋🧾 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0414\u0430\u0439\u0442\u0435, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u043c\u0435\u043d\u044e.")'>Дайте, пожалуйста, меню.</div>
+          <div class="cn-line">请给我菜单。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041c\u043d\u0435 \u043a\u043e\u0444\u0435, \u0441\u0430\u043b\u0430\u0442 \u0438 \u0440\u0438\u0441 \u0441 \u043c\u044f\u0441\u043e\u043c.")'>Мне кофе, салат и рис с мясом.</div>
+          <div class="cn-line">我要咖啡、沙拉和米饭配肉。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0410 \u0441\u043e\u043a \u0438\u043b\u0438 \u0441\u0443\u043f \u0431\u0443\u0434\u0435\u0442\u0435?")'>А сок или суп будете?</div>
+          <div class="cn-line">还要果汁或者汤吗？</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041f\u0440\u0438\u043d\u0435\u0441\u0438\u0442\u0435, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0441\u0447\u0451\u0442 \u043a \u0441\u0442\u043e\u043b\u0438\u043a\u0443.")'>Принесите, пожалуйста, счёт к столику.</div>
+          <div class="cn-line">请把账单送到这张桌子。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u0414\u0430\u0439\u0442\u0435, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u043c\u0435\u043d\u044e.", "\u041c\u043d\u0435 \u043a\u043e\u0444\u0435, \u0441\u0430\u043b\u0430\u0442 \u0438 \u0440\u0438\u0441 \u0441 \u043c\u044f\u0441\u043e\u043c.", "\u0410 \u0441\u043e\u043a \u0438\u043b\u0438 \u0441\u0443\u043f \u0431\u0443\u0434\u0435\u0442\u0435?", "\u041f\u0440\u0438\u043d\u0435\u0441\u0438\u0442\u0435, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0441\u0447\u0451\u0442 \u043a \u0441\u0442\u043e\u043b\u0438\u043a\u0443."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    <section class="scene-card" id="scene-9">
+      <div class="scene-top">
+        <div>
+          <h3>9. 身体和不舒服</h3>
+          <p>加入身体部位和最基础的不适表达。</p>
+        </div>
+        <div class="scene-emoji">🙂🌡️💊</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u0433\u043e\u043b\u043e\u0432\u0430")">🙂 голова</span><span class="chip speakable" onclick="speakText("\u0440\u0443\u043a\u0430")">✋ рука</span><span class="chip speakable" onclick="speakText("\u043d\u043e\u0433\u0430")">🦵 нога</span><span class="chip speakable" onclick="speakText("\u0433\u043b\u0430\u0437")">👁️ глаз</span><span class="chip speakable" onclick="speakText("\u0443\u0445\u043e")">👂 ухо</span><span class="chip speakable" onclick="speakText("\u043d\u043e\u0441")">👃 нос</span><span class="chip speakable" onclick="speakText("\u0440\u043e\u0442")">👄 рот</span><span class="chip speakable" onclick="speakText("\u0441\u0435\u0440\u0434\u0446\u0435")">❤️ сердце</span><span class="chip speakable" onclick="speakText("\u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430")">🌡️ температура</span><span class="chip speakable" onclick="speakText("\u043b\u0435\u043a\u0430\u0440\u0441\u0442\u0432\u043e")">💊 лекарство</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 🙂🌡️💊 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0423 \u043c\u0435\u043d\u044f \u0431\u043e\u043b\u0438\u0442 \u0433\u043e\u043b\u043e\u0432\u0430.")'>У меня болит голова.</div>
+          <div class="cn-line">我头疼。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041f\u043e\u0442\u0440\u043e\u0433\u0430\u0439 \u043b\u043e\u0431: \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c, \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430.")'>Потрогай лоб: может быть, температура.</div>
+          <div class="cn-line">摸摸额头：可能有体温/发烧。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0413\u043b\u0430\u0437, \u0443\u0445\u043e, \u043d\u043e\u0441 \u0438 \u0440\u043e\u0442 \u2014 \u0432\u0441\u0451 \u043d\u043e\u0440\u043c\u0430\u043b\u044c\u043d\u043e?")'>Глаз, ухо, нос и рот — всё нормально?</div>
+          <div class="cn-line">眼睛、耳朵、鼻子和嘴都正常吗？</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0415\u0441\u043b\u0438 \u043d\u0443\u0436\u043d\u043e, \u0443 \u043c\u0435\u043d\u044f \u0435\u0441\u0442\u044c \u043b\u0435\u043a\u0430\u0440\u0441\u0442\u0432\u043e.")'>Если нужно, у меня есть лекарство.</div>
+          <div class="cn-line">如果需要，我这里有药。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u0423 \u043c\u0435\u043d\u044f \u0431\u043e\u043b\u0438\u0442 \u0433\u043e\u043b\u043e\u0432\u0430.", "\u041f\u043e\u0442\u0440\u043e\u0433\u0430\u0439 \u043b\u043e\u0431: \u043c\u043e\u0436\u0435\u0442 \u0431\u044b\u0442\u044c, \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430.", "\u0413\u043b\u0430\u0437, \u0443\u0445\u043e, \u043d\u043e\u0441 \u0438 \u0440\u043e\u0442 \u2014 \u0432\u0441\u0451 \u043d\u043e\u0440\u043c\u0430\u043b\u044c\u043d\u043e?", "\u0415\u0441\u043b\u0438 \u043d\u0443\u0436\u043d\u043e, \u0443 \u043c\u0435\u043d\u044f \u0435\u0441\u0442\u044c \u043b\u0435\u043a\u0430\u0440\u0441\u0442\u0432\u043e."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    <section class="scene-card" id="scene-10">
+      <div class="scene-top">
+        <div>
+          <h3>10. 购物和付款</h3>
+          <p>最后把物品、价格、付款方式连起来。</p>
+        </div>
+        <div class="scene-emoji">🛒💳⌚</div>
+      </div>
+      <div class="chips"><span class="chip speakable" onclick="speakText("\u0434\u0435\u043d\u044c\u0433\u0438")">💵 деньги</span><span class="chip speakable" onclick="speakText("\u043a\u0430\u0440\u0442\u0430")">💳 карта</span><span class="chip speakable" onclick="speakText("\u0446\u0435\u043d\u0430")">🏷️ цена</span><span class="chip speakable" onclick="speakText("\u043a\u0430\u0441\u0441\u0430")">🧾 касса</span><span class="chip speakable" onclick="speakText("\u043f\u0430\u043a\u0435\u0442")">🛍️ пакет</span><span class="chip speakable" onclick="speakText("\u0440\u044b\u043d\u043e\u043a")">🛒 рынок</span><span class="chip speakable" onclick="speakText("\u043c\u043e\u043b\u043e\u043a\u043e")">🥛 молоко</span><span class="chip speakable" onclick="speakText("\u044f\u0439\u0446\u043e")">🥚 яйцо</span><span class="chip speakable" onclick="speakText("\u0431\u0430\u043d\u0430\u043d")">🍌 банан</span><span class="chip speakable" onclick="speakText("\u0432\u0440\u0435\u043c\u044f")">⌚ время</span></div>
+      <div class="comic-strip">
+        <div class="comic-art">🎨 🛒💳⌚ 🗨️</div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0441\u0442\u043e\u0438\u0442 \u043c\u043e\u043b\u043e\u043a\u043e \u0438 \u0431\u0430\u043d\u0430\u043d?")'>Сколько стоит молоко и банан?</div>
+          <div class="cn-line">牛奶和香蕉多少钱？</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041f\u043e\u0441\u043c\u043e\u0442\u0440\u0438 \u0446\u0435\u043d\u0443 \u0443 \u043a\u0430\u0441\u0441\u044b.")'>Посмотри цену у кассы.</div>
+          <div class="cn-line">去收银台看价格。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u042f \u043f\u043b\u0430\u0447\u0443 \u043a\u0430\u0440\u0442\u043e\u0439, \u0430 \u043f\u0430\u043a\u0435\u0442 \u043d\u0443\u0436\u0435\u043d.")'>Я плачу картой, а пакет нужен.</div>
+          <div class="cn-line">我刷卡付款，还需要一个袋子。</div>
+        </div>
+        
+        <div class="bubble">
+          <div class="ru-line speakable" onclick='speakText("\u041d\u0430 \u0440\u044b\u043d\u043a\u0435 \u0435\u0449\u0451 \u0435\u0441\u0442\u044c \u044f\u0439\u0446\u0430, \u0434\u0435\u043d\u044c\u0433\u0438 \u0438 \u0432\u0440\u0435\u043c\u044f \u0443 \u043d\u0430\u0441 \u0435\u0441\u0442\u044c.")'>На рынке ещё есть яйца, деньги и время у нас есть.</div>
+          <div class="cn-line">市场里还有鸡蛋，我们也还有钱和时间。</div>
+        </div>
+        
+      </div>
+      <div class="scene-actions">
+        <button onclick='playLines(["\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0441\u0442\u043e\u0438\u0442 \u043c\u043e\u043b\u043e\u043a\u043e \u0438 \u0431\u0430\u043d\u0430\u043d?", "\u041f\u043e\u0441\u043c\u043e\u0442\u0440\u0438 \u0446\u0435\u043d\u0443 \u0443 \u043a\u0430\u0441\u0441\u044b.", "\u042f \u043f\u043b\u0430\u0447\u0443 \u043a\u0430\u0440\u0442\u043e\u0439, \u0430 \u043f\u0430\u043a\u0435\u0442 \u043d\u0443\u0436\u0435\u043d.", "\u041d\u0430 \u0440\u044b\u043d\u043a\u0435 \u0435\u0449\u0451 \u0435\u0441\u0442\u044c \u044f\u0439\u0446\u0430, \u0434\u0435\u043d\u044c\u0433\u0438 \u0438 \u0432\u0440\u0435\u043c\u044f \u0443 \u043d\u0430\u0441 \u0435\u0441\u0442\u044c."])'>播放整段对话</button>
+      </div>
+    </section>
+    
+    </div>
+
+    <h2 class="section-title">手机全屏使用</h2>
+    <div class="note">
+      1）先在 Safari 里打开这个页面。<br>
+      2）点“分享” → “添加到主屏幕”。<br>
+      3）如果你的 iPhone 显示“Open as Web App / 作为网页 App 打开”，把它打开。这样从主屏幕点进去时，会更像全屏 App。<br>
+      4）如果你只是临时使用，也可以在 Safari 页面菜单里隐藏工具栏，让可视区域更大。<br><br>
+      这页代码里我已经加了适合 iPhone Web App 的 meta 配置；但真正接近全屏，还是要通过 Safari 添加到主屏幕之后再打开。
+    </div>
+
+    <div class="footer-gap"></div>
+  </div>
+
+  <script>
+    const introWords = ["комната", "кровать", "подушка", "одеяло", "лампа", "стол", "стул", "окно", "дверь", "часы"];
+    function pickVoice() {
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => /ru|russian/i.test(v.lang + ' ' + v.name)) || null;
+    }
+
+    function speakText(text) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ru-RU';
+      utter.rate = 0.92;
+      const voice = pickVoice();
+      if (voice) utter.voice = voice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playLines(lines) {
+      window.speechSynthesis.cancel();
+      let i = 0;
+      function next() {
+        if (i >= lines.length) return;
+        const utter = new SpeechSynthesisUtterance(lines[i]);
+        utter.lang = 'ru-RU';
+        utter.rate = 0.92;
+        const voice = pickVoice();
+        if (voice) utter.voice = voice;
+        utter.onend = () => { i++; next(); };
+        window.speechSynthesis.speak(utter);
+      }
+      next();
+    }
+
+    function playIntro() {
+      playLines(introWords);
+    }
+
+    function copyText(text) {
+      navigator.clipboard?.writeText(text);
+    }
+
+    function filterCards() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const s = document.getElementById('sceneFilter').value;
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        const okQ = !q || card.dataset.ru.includes(q) || card.dataset.cn.includes(q);
+        const okS = s === 'all' || card.dataset.scene === s;
+        card.style.display = (okQ && okS) ? '' : 'none';
+      });
+    }
+
+    window.speechSynthesis.onvoiceschanged = () => {};
+  </script>
+</body>
+</html>
